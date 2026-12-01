@@ -29,6 +29,7 @@ class MainActivity : AppCompatActivity() {
         playerView = findViewById(R.id.player_view)
         statusText = findViewById(R.id.status_text)
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        if (savedInstanceState == null) Updater.check(this)
     }
 
     override fun onStart() {
