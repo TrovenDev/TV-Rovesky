@@ -1,0 +1,21 @@
+<resources>
+    <string name="app_name">Câmera Rovesky</string>
+    <string name="status_connecting">Conectando à câmera…</string>
+    <string name="status_reconnecting">Conexão caiu. Reconectando…</string>
+    <string name="status_not_configured">Configure a câmera (botão Menu do controle)</string>
+    <string name="settings_title">Configurar câmera</string>
+    <string name="label_ip">IP da câmera</string>
+    <string name="label_port">Porta RTSP</string>
+    <string name="label_user">Usuário</string>
+    <string name="label_password">Senha</string>
+    <string name="label_channel">Canal</string>
+    <string name="label_subtype">Qualidade (1 = leve, 0 = alta)</string>
+    <string name="btn_save">Salvar</string>
+    <string name="update_title">Atualização disponível</string>
+    <string name="update_message">Há uma versão nova (%1$s). Deseja atualizar agora?</string>
+    <string name="update_yes">Atualizar</string>
+    <string name="update_later">Depois</string>
+    <string name="update_downloading">Baixando atualização…</string>
+    <string name="update_failed">Não foi possível baixar a atualização.</string>
+    <string name="update_permission">Permita instalar apps desta fonte e tente atualizar de novo.</string>
+</resources>
