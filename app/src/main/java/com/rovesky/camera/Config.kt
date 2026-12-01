@@ -1,13 +1,24 @@
 package com.rovesky.camera
 
 /**
- * Endereço RTSP da câmera na rede local.
- * Troque usuário, senha e IP pelos da sua câmera.
- * subtype=1 é a substream (menor resolução, mais estável na TV); subtype=0 é a principal.
+ * Configuração da câmera guardada no próprio aparelho (SharedPreferences).
+ * Preenchida pela tela de configurações do app.
  */
 object Config {
-    const val RTSP_URL = "rtsp://admin:SENHA@192.168.0.100:554/cam/realmonitor?channel=1&subtype=1"
+    const val PREFS = "camera_prefs"
 
     /** Tempo de espera antes de tentar reconectar após queda. */
     const val RECONNECT_DELAY_MS = 3000L
+
+    fun buildUrl(
+        ip: String,
+        port: String,
+        user: String,
+        password: String,
+        channel: String,
+        subtype: String
+    ): String {
+        val auth = if (user.isNotEmpty()) "$user:$password@" else ""
+        return "rtsp://$auth$ip:$port/cam/realmonitor?channel=$channel&subtype=$subtype"
+    }
 }

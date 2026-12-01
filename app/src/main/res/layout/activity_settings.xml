@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/black">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="32dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/settings_title"
+            android:textColor="@android:color/white"
+            android:textSize="24sp" />
+
+        <TextView style="@style/Label" android:text="@string/label_ip" />
+        <EditText android:id="@+id/edit_ip" style="@style/Field"
+            android:inputType="text" android:hint="192.168.0.100" />
+
+        <TextView style="@style/Label" android:text="@string/label_port" />
+        <EditText android:id="@+id/edit_port" style="@style/Field"
+            android:inputType="number" android:hint="554" />
+
+        <TextView style="@style/Label" android:text="@string/label_user" />
+        <EditText android:id="@+id/edit_user" style="@style/Field"
+            android:inputType="text" android:hint="admin" />
+
+        <TextView style="@style/Label" android:text="@string/label_password" />
+        <EditText android:id="@+id/edit_password" style="@style/Field"
+            android:inputType="textPassword" />
+
+        <TextView style="@style/Label" android:text="@string/label_channel" />
+        <EditText android:id="@+id/edit_channel" style="@style/Field"
+            android:inputType="number" android:hint="1" />
+
+        <TextView style="@style/Label" android:text="@string/label_subtype" />
+        <EditText android:id="@+id/edit_subtype" style="@style/Field"
+            android:inputType="number" android:hint="1 (leve) ou 0 (alta qualidade)" />
+
+        <Button
+            android:id="@+id/btn_save"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="@string/btn_save" />
+    </LinearLayout>
+</ScrollView>

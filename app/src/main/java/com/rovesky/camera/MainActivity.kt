@@ -1,8 +1,10 @@
 package com.rovesky.camera
 
+import android.content.Intent
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.view.KeyEvent
 import android.view.WindowManager
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
@@ -40,8 +42,40 @@ class MainActivity : AppCompatActivity() {
         releasePlayer()
     }
 
+    // Botão Menu (ou Settings) do controle abre a configuração.
+    override fun onKeyDown(keyCode: Int, event: KeyEvent?): Boolean {
+        if (keyCode == KeyEvent.KEYCODE_MENU || keyCode == KeyEvent.KEYCODE_SETTINGS) {
+            startActivity(Intent(this, SettingsActivity::class.java))
+            return true
+        }
+        return super.onKeyDown(keyCode, event)
+    }
+
+    private fun currentUrl(): String? {
+        val p = getSharedPreferences(Config.PREFS, MODE_PRIVATE)
+        val ip = p.getString("ip", "").orEmpty()
+        if (ip.isEmpty()) return null
+        return Config.buildUrl(
+            ip = ip,
+            port = p.getString("port", "554").orEmpty(),
+            user = p.getString("user", "").orEmpty(),
+            password = p.getString("password", "").orEmpty(),
+            channel = p.getString("channel", "1").orEmpty(),
+            subtype = p.getString("subtype", "1").orEmpty()
+        )
+    }
+
     private fun startPlayer() {
         if (player != null) return
+
+        val url = currentUrl()
+        if (url == null) {
+            statusText.setText(R.string.status_not_configured)
+            statusText.visibility = TextView.VISIBLE
+            startActivity(Intent(this, SettingsActivity::class.java))
+            return
+        }
+
         statusText.setText(R.string.status_connecting)
         statusText.visibility = TextView.VISIBLE
 
@@ -76,7 +110,7 @@ class MainActivity : AppCompatActivity() {
         })
 
         playerView.player = exo
-        exo.setMediaItem(MediaItem.fromUri(Config.RTSP_URL))
+        exo.setMediaItem(MediaItem.fromUri(url))
         exo.prepare()
         exo.playWhenReady = true
         player = exo
