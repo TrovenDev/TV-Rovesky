@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">Câmera Rovesky</string>
+    <string name="status_connecting">Conectando à câmera…</string>
+    <string name="status_reconnecting">Conexão caiu. Reconectando…</string>
+</resources>
